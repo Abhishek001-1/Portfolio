@@ -1,0 +1,36 @@
+import { useReveal } from "../hooks/useReveal";
+
+const ACHIEVEMENTS = [
+  { icon: "🏆", title: "Infosys Global Makeathon — Top 10 Finalist", desc: "Selected among top 10 finalist teams globally in the Infosys internal innovation hackathon." },
+  { icon: "⚔️", title: "Leetcode Knight — 2031 Rating", desc: "Achieved Knight badge with peak rating of 2031. Global ranks of 427, 753, 763, 983 among 28K+ participants." },
+  { icon: "🔵", title: "Meta Hackercup — Round 2 Qualifier", desc: "Qualified for Meta Hackercup Round 2 in both 2021 and 2023 (ranks 3234 and 3532)." },
+  { icon: "🌐", title: "Google Kickstart — Global Rank 958", desc: "Secured global ranks of 958 and 1248 in Google Kickstart. Also qualified for Google Hash Code Round 2." },
+  { icon: "🟡", title: "Codechef 4-Star — 1912 Rating", desc: "Peak rating of 1912 on CodeChef. Global ranks 92, 164, 353 in competitive rounds." },
+  { icon: "💡", title: "2500+ Problems Solved", desc: "Solved over 2500 problems across Codeforces, Leetcode, Codechef, HackerEarth, and GFG." },
+];
+
+export default function Achievements() {
+  return (
+    <section id="achievements" className="section-wrapper bg-bg2">
+      <div className="container-main">
+        <div className="section-label">04 — Wins</div>
+        <h2 className="section-title">Milestones & Rankings</h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {ACHIEVEMENTS.map((a) => {
+            const ref = useReveal();
+            return (
+              <div key={a.title} ref={ref} className="ach-card reveal">
+                <div className="text-2xl shrink-0 mt-0.5">{a.icon}</div>
+                <div>
+                  <div className="font-display text-[15px] font-bold text-text mb-2">{a.title}</div>
+                  <div className="text-[13px] text-text2 leading-relaxed">{a.desc}</div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
