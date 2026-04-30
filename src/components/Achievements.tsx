@@ -1,4 +1,4 @@
-import { FaAward, FaCode, FaGlobeAsia, FaLightbulb, FaMedal, FaTrophy } from "react-icons/fa";
+import { FaAward, FaBook, FaCode, FaGlobeAsia, FaLightbulb, FaMedal, FaTrophy } from "react-icons/fa";
 import { useReveal } from "../hooks/useReveal";
 
 const ACHIEVEMENTS = [
@@ -7,7 +7,9 @@ const ACHIEVEMENTS = [
   { icon: FaAward, title: "Meta Hackercup - Round 2 Qualifier", desc: "Qualified for Meta Hackercup Round 2 in both 2021 and 2023 with ranks 3234 and 3532." },
   { icon: FaGlobeAsia, title: "Google Kickstart - Global Rank 958", desc: "Secured global ranks of 958 and 1248 in Google Kickstart. Also qualified for Google Hash Code Round 2." },
   { icon: FaCode, title: "Codechef 4-Star - 1912 Rating", desc: "Peak rating of 1912 on CodeChef. Global ranks 92, 164, and 353 in competitive rounds." },
+  { icon: FaCode, title: "Codeforces - Max Rating 1585 (Specialist)", desc: "Achieved Specialist rank with maximum rating of 1585. Global ranks of 326, 1741, and 1820 in competitive contests." },
   { icon: FaLightbulb, title: "2500+ Problems Solved", desc: "Solved over 2500 problems across Codeforces, Leetcode, Codechef, HackerEarth, and GFG." },
+  { icon: FaBook, title: "Educator - AI for UI Development", desc: "Part of educator team teaching programmers how to leverage AI and modern tools to build user interfaces fast and efficiently." },
 ];
 
 function AchievementCard({ achievement }: { achievement: (typeof ACHIEVEMENTS)[number] }) {
