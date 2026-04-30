@@ -1,7 +1,7 @@
 import "./App.css";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import Stats from "./components/Stats";
+// import Stats from "./components/Stats";
 import Experience from "./components/Experience";
 import Education from "./components/Education";
 import Projects from "./components/Projects";
@@ -17,7 +17,7 @@ export default function App() {
       <ScrollProgress />
       <Navbar />
       <Hero />
-      <Stats />
+      {/* <Stats /> */}
       <Experience />
       <Education />
       <Projects />

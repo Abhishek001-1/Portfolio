@@ -5,7 +5,7 @@ export default function Contact() {
     <section id="contact" className="section-wrapper bg-bg text-center relative overflow-hidden">
       <div className="ambient-field ambient-field-soft" />
       <div className="container-main relative z-10">
-        <div className="max-w-[640px] mx-auto">
+        <div style={{ maxWidth: '640px', margin: '0 auto', textAlign: 'center' }}>
           <div className="section-label justify-center">06 - Contact</div>
           <h2 className="section-title text-center">Let's Build Something</h2>
           <p className="text-[17px] text-text2 leading-relaxed mb-12 text-center">
