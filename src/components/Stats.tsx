@@ -7,11 +7,11 @@ const STATS = [
 
 export default function Stats() {
   return (
-    <div className="border-t border-b border-border">
+    <div className="border-t border-b border-border bg-bg">
       <div className="container-main py-16">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border rounded-xl overflow-hidden">
+        <div className="stats-grid grid grid-cols-2 md:grid-cols-4 gap-px bg-border rounded-lg overflow-hidden">
           {STATS.map((s) => (
-            <div key={s.label} className="bg-bg p-10 text-center">
+            <div key={s.label} className="stats-cell bg-bg p-10 text-center">
               <div className="font-display text-[clamp(36px,4vw,52px)] font-extrabold gradient-text leading-none mb-3">{s.num}</div>
               <div className="font-mono text-[11px] text-text3 tracking-[0.12em] uppercase">{s.label}</div>
             </div>

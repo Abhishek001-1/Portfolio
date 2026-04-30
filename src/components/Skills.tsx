@@ -1,5 +1,5 @@
-import { useReveal } from "../hooks/useReveal";
 import { useEffect, useRef } from "react";
+import { useReveal } from "../hooks/useReveal";
 
 const LANGUAGES = [
   { name: "Python", pct: 92 },
@@ -30,10 +30,15 @@ const sizeClass = { big: "text-sm px-[18px] py-2.5", md: "text-xs px-3.5 py-2", 
 
 function SkillBar({ name, pct, showPct = true }: { name: string; pct: number; showPct?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) el.style.width = pct + "%"; }, { threshold: 0.2 });
+
+    const obs = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) el.style.width = pct + "%";
+    }, { threshold: 0.2 });
+
     obs.observe(el);
     return () => obs.disconnect();
   }, [pct]);
@@ -57,31 +62,27 @@ export default function Skills() {
   return (
     <section id="skills" className="section-wrapper bg-bg">
       <div className="container-main">
-        <div className="section-label">03 — Craft</div>
+        <div className="section-label">04 - Craft</div>
         <h2 className="section-title">What I Work With</h2>
 
         <div ref={ref} className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start reveal">
-          {/* Left: Skill Bars */}
-          <div>
-            {/* Languages — NO percentage */}
+          <div className="depth-panel depth-panel-compact">
             <div className="mb-10">
               <div className="font-mono text-[11px] text-text3 tracking-[0.15em] uppercase mb-5">{"// Languages"}</div>
-              {LANGUAGES.map((s) => <SkillBar key={s.name} name={s.name} pct={s.pct} showPct={false} />)}
+              {LANGUAGES.map((skill) => <SkillBar key={skill.name} name={skill.name} pct={skill.pct} showPct={false} />)}
             </div>
 
-            {/* AI / ML Stack — with percentage */}
             <div className="mb-8">
               <div className="font-mono text-[11px] text-text3 tracking-[0.15em] uppercase mb-5">{"// AI / ML Stack"}</div>
-              {AI_STACK.map((s) => <SkillBar key={s.name} name={s.name} pct={s.pct} showPct={true} />)}
+              {AI_STACK.map((skill) => <SkillBar key={skill.name} name={skill.name} pct={skill.pct} showPct={true} />)}
             </div>
           </div>
 
-          {/* Right: Tag Cloud */}
-          <div>
+          <div className="depth-panel depth-panel-compact">
             <div className="font-mono text-[11px] text-text3 tracking-[0.15em] uppercase mb-6">{"// Full Tech Stack"}</div>
             <div className="flex flex-wrap gap-3">
-              {TAGS.map((t) => (
-                <span key={t.name} className={`tag-item ${sizeClass[t.size as keyof typeof sizeClass]}`}>{t.name}</span>
+              {TAGS.map((tag) => (
+                <span key={tag.name} className={`tag-item ${sizeClass[tag.size as keyof typeof sizeClass]}`}>{tag.name}</span>
               ))}
             </div>
           </div>

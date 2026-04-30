@@ -1,5 +1,6 @@
 const NAV_LINKS = [
   { name: "WORK", href: "#experience" },
+  { name: "EDUCATION", href: "#education" },
   { name: "PROJECTS", href: "#projects" },
   { name: "SKILLS", href: "#skills" },
   { name: "WINS", href: "#achievements" },
