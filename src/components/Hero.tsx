@@ -7,32 +7,45 @@ export default function Hero() {
 
       <div className="container-main relative z-10 hero-container">
         <div className="hero-layout grid grid-cols-1 lg:grid-cols-[minmax(0,0.86fr)_minmax(460px,1.14fr)] gap-12 xl:gap-14 items-center">
-          <div className="hero-copy flex flex-col gap-8">
-            <div className="status-badge">
-              <span
-                className="w-2 h-2 rounded-full bg-accent2 flex-shrink-0 shadow-[0_0_14px_var(--color-accent2)]"
-                style={{ animation: "pulse 2s infinite" }}
-              />
-              <span className="font-mono text-[11px] text-accent2 tracking-[0.20em] uppercase">
-                Available for Opportunities
-              </span>
+          <div className="hero-copy flex flex-col gap-7">
+            <div className="flex items-center gap-4">
+              <div className="status-badge">
+                <span
+                  className="w-2 h-2 rounded-full bg-accent2 flex-shrink-0 shadow-[0_0_14px_var(--color-accent2)]"
+                  style={{ animation: "pulse 2s infinite" }}
+                />
+                <span className="font-mono text-[11px] text-accent2 tracking-[0.18em] uppercase">
+                  Open to SDE/GenAI Roles
+                </span>
+              </div>
+              <a
+                href="https://drive.google.com/file/d/1URumGjSMHtwQ91BSZaVt4cy-Kx9uns5K/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="resume-btn-sm"
+              >
+                View Resume
+                <svg width="11" height="11" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2.5 7h9M7.5 3l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </a>
             </div>
 
-            <div className="flex flex-col gap-1">
-              <h1 className="hero-title font-display text-[clamp(42px,4.1vw,64px)] font-extrabold leading-[0.92] tracking-normal">
+            <div className="flex flex-col gap-2">
+              <h1 className="hero-title font-display text-[clamp(36px,3.6vw,52px)] font-extrabold leading-[0.95] tracking-tight">
                 <span className="block text-text">ABHISHEK</span>
                 <span className="block gradient-text">WANI</span>
               </h1>
-              <p className="font-mono text-[12px] text-text3 tracking-[0.2em] uppercase mt-3">
-                Software Engineer [ Specialist Programmer - L2 ]
+              <p className="font-body text-[13px] text-text2 tracking-[0.06em] uppercase mt-2">
+                Software Engineer [ Specialist Programmer L2 ]
               </p>
             </div>
 
-            <p className="text-[15px] text-text2 leading-[1.85] max-w-[500px]">
+            <p className="font-body text-[15px] text-text2 leading-[1.8] max-w-[500px]">
               Full-stack developer (Python + React) specialising in Generative AI, agentic systems, and scalable applications. I build AI-driven platforms using FastAPI, React, and LLM frameworks, with experience in RAG pipelines, multilingual systems, and high-performance data solutions alongwith Azure and AWS deployments.
             </p>
 
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex flex-wrap gap-2">
               {[
                 "Python",
                 "ReactJS",
@@ -50,7 +63,8 @@ export default function Hero() {
               ].map((t) => (
                 <span
                   key={t}
-                  className="px-3.5 py-1.5 border border-border rounded-md font-mono text-[10px] text-text2 tracking-[0.08em] hover:border-accent hover:text-accent hover:bg-accent/5 transition-all duration-200 cursor-default"
+                  className="border border-accent2/25 rounded-md font-mono text-[10px] text-text2 tracking-[0.05em] bg-accent2/5 hover:border-accent2/60 hover:text-accent2 hover:bg-accent2/10 transition-all duration-200 cursor-default"
+                  style={{ padding: '2px 3px' }}
                 >
                   {t}
                 </span>
@@ -63,9 +77,9 @@ export default function Hero() {
                 { val: "2500+", label: "Problems Solved" },
                 { val: "AI System", label: "GenAI/AgenticAI" },
               ].map(({ val, label }) => (
-                <div key={label} className="flex flex-col gap-0.5">
-                  <span className="font-display font-extrabold text-xl text-text">{val}</span>
-                  <span className="font-mono text-[10px] text-text3 tracking-[0.1em] uppercase">{label}</span>
+                <div key={label} className="flex flex-col gap-1">
+                  <span className="font-display font-bold text-[18px] text-text leading-none">{val}</span>
+                  <span className="font-body text-[11px] text-text3 tracking-[0.05em] uppercase">{label}</span>
                 </div>
               ))}
             </div>
@@ -82,7 +96,7 @@ export default function Hero() {
                 <span className="font-mono text-[11px] text-text3 tracking-[0.1em] mx-auto">abhishek_wani.json</span>
               </div>
               <div className="p-8 font-mono text-[13px] leading-[2]">
-                <span className="text-text3">{"// Abhishek Wani - SDE Profile"}</span><br /><br />
+                <span className="text-text3">{"// Abhishek Wani - SDE Profile"}</span><br />
                 {"{"}<br />
                 &nbsp;&nbsp;<span className="text-accent">"role"</span>: <span className="text-[#ffb86c]">"Specialist Programmer - L2 (Software Engineer)"</span>,<br />
                 &nbsp;&nbsp;<span className="text-accent">"company"</span>: <span className="text-[#ffb86c]">"Infosys"</span>,<br />

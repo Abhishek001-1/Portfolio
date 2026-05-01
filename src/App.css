@@ -89,7 +89,7 @@
   opacity: 0.7;
 }
 .section-title {
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
   font-size: clamp(32px, 3.4vw, 46px);
   font-weight: 700;
   letter-spacing: 0;
@@ -215,7 +215,7 @@
   align-items: center;
   gap: 12px;
   width: fit-content;
-  padding: 10px 18px;
+  padding: 6px 18px;
   border: 1px solid rgba(0, 229, 192, 0.32);
   border-radius: 999px;
   background: rgba(0, 229, 192, 0.07);
@@ -454,6 +454,35 @@
   color: var(--color-text);
   background: rgba(0, 229, 192, 0.06);
   transform: translateY(-3px);
+}
+.resume-btn-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid rgba(0, 229, 192, 0.28);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text2);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.22s ease, color 0.22s ease, background 0.22s ease;
+}
+.resume-btn-sm svg {
+  transition: transform 0.22s ease;
+  flex-shrink: 0;
+}
+.resume-btn-sm:hover {
+  border-color: var(--color-accent2);
+  color: var(--color-accent2);
+  background: rgba(0, 229, 192, 0.06);
+}
+.resume-btn-sm:hover svg {
+  transform: translateX(3px);
 }
 
 /* ===== Motion ===== */
