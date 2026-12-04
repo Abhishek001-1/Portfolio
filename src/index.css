@@ -1,58 +1,109 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@import './styles/theme.css';
 
-@theme {
-  --color-bg: #050508;
-  --color-bg2: #0a0a10;
-  --color-surface: #0f0f1a;
-  --color-surface2: #14141f;
-  --color-border: rgba(120, 100, 255, 0.15);
-  --color-accent: #7c5cfc;
-  --color-accent2: #00e5c0;
-  --color-accent3: #ff6b6b;
-  --color-warm: #ffb86c;
-  --color-text: #e8e6ff;
-  --color-text2: #b2b0cc;
-  --color-text3: #716f8a;
-  --font-mono: 'Space Mono', monospace;
-  --font-display: 'Syne', sans-serif;
-  --font-body: 'DM Sans', sans-serif;
+@layer base {
+  html {
+    background: var(--color-abyss);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    margin: 0;
+    background: var(--color-abyss);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    letter-spacing: var(--track-15);
+    font-feature-settings: 'cv05' 1, 'ss01' 1, 'calt' 1;
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
+  }
+  :where(td, th, .tnum, [data-numeric]) { font-variant-numeric: tabular-nums; }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 5px; }
+  ::selection { background: color-mix(in srgb, var(--accent) 38%, transparent); color: #fff; }
+
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--color-ink-ghost); border-radius: 99px; border: 3px solid var(--color-abyss); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-ink-faint); }
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+@layer components {
+  /* Text roles */
+  .display { font-family: var(--font-display); font-weight: 600; line-height: 1.12; letter-spacing: var(--track-40); text-wrap: balance; }
+  .display-sm { font-weight: 600; line-height: 1.25; letter-spacing: var(--track-22); }
+  .label { font-weight: 500; line-height: 1.4; letter-spacing: var(--track-14); }
+  .label-sm { font-weight: 500; line-height: 1.35; letter-spacing: var(--track-13); }
+  .copy { font-weight: 400; line-height: 1.62; letter-spacing: var(--track-15); text-wrap: pretty; }
+  .copy-sm { font-weight: 400; line-height: 1.6; letter-spacing: var(--track-13); text-wrap: pretty; }
+  .micro {
+    font-family: var(--font-mono); font-size: var(--text-micro); font-weight: 500; line-height: 1.4;
+    letter-spacing: 0.07em; text-transform: uppercase; color: var(--color-ink-faint);
+  }
+  .data { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 500; letter-spacing: -0.028em; }
 
-body {
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-body);
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
+  /* Surfaces */
+  .panel { position: relative; background: var(--color-slate); border: 1px solid var(--color-hairline); border-radius: var(--radius-lg); }
+  /* 1px lit top edge, painted as a background layer so it never fights ::before/::after. */
+  .sheen {
+    background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.14) 20%, rgb(255 255 255 / 0.14) 80%, transparent);
+    background-size: 100% 1px;
+    background-position: top;
+    background-repeat: no-repeat;
+  }
 
-::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: var(--color-bg); }
-::-webkit-scrollbar-thumb { background: var(--color-accent); border-radius: 3px; }
-::selection { background: rgba(124, 92, 252, 0.3); color: #fff; }
+  /* Hover plate: shaded rectangle fading in behind content. */
+  .plate { position: relative; isolation: isolate; }
+  .plate::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease-glide);
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.075) 0%, rgb(255 255 255 / 0.028) 100%);
+    box-shadow: inset 0 0 0 1px var(--color-hairline-strong), inset 0 1px 0 0 rgb(255 255 255 / 0.1);
+  }
+  .plate:hover::before, .plate:focus-visible::before, .plate[data-open='true']::before { opacity: 1; }
+  .plate-inset::before { inset: 3px 6px; border-radius: var(--radius-md); }
 
-/* ===== LAYOUT CONTAINER ===== */
-.container-main {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding-left: 24px;
-  padding-right: 24px;
-}
+  .interactive { transition: border-color var(--dur-fast) var(--ease-glide), transform var(--dur-fast) var(--ease-glide); }
+  .interactive:hover { border-color: var(--color-hairline-strong); }
+  .interactive:active { transform: scale(0.995); }
 
-@media (min-width: 768px) {
-  .container-main {
-    padding-left: 40px;
-    padding-right: 40px;
+  .glass {
+    background: color-mix(in srgb, var(--color-abyss) 72%, transparent);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--color-hairline);
   }
 }
 
-@media (min-width: 1280px) {
-  .container-main {
-    padding-left: 0;
-    padding-right: 0;
+@layer utilities {
+  .scroll-edge {
+    position: fixed; inset: 0 0 auto 0; height: 110px; z-index: 30; pointer-events: none;
+    backdrop-filter: blur(10px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 100%);
   }
+  .rule { border-top: 1px solid var(--color-hairline); }
+  .accent-text { color: var(--accent); }
+  .aurora-text {
+    background: linear-gradient(100deg, var(--color-aurora-from), var(--color-aurora-to));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .text-lustre {
+    background: linear-gradient(178deg, #fff 0%, var(--color-ink) 48%, color-mix(in srgb, var(--color-ink) 88%, #8f9cb5) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  /* Accent glow. Put it on a wrapper (it sets position + isolation itself). */
+  .bloom { position: relative; isolation: isolate; }
+  .bloom::after {
+    content: ''; position: absolute; inset: -30% -15%; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 70%);
+    filter: blur(44px);
+  }
+  .mask-line { display: block; overflow: hidden; padding-bottom: 0.12em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate::before { transition: none; }
 }

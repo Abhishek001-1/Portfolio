@@ -1,39 +1,52 @@
-const NAV_LINKS = [
-  { name: "WORK", href: "#experience" },
-  { name: "EDUCATION", href: "#education" },
-  { name: "PROJECTS", href: "#projects" },
-  { name: "SKILLS", href: "#skills" },
-  { name: "WINS", href: "#achievements" },
-  { name: "CONTACT", href: "#contact" },
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { Button } from "./ui";
+
+const SOCIAL = [
+  { label: "GitHub", href: "https://github.com/Abhishek001-1", Icon: FaGithub },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/abhishek-wani-068392201/", Icon: FaLinkedinIn },
+];
+
+const LINKS = [
+  ["Work", "#experience"],
+  ["Education", "#education"],
+  ["Projects", "#projects"],
+  ["Skills", "#skills"],
+  ["Wins", "#achievements"],
+  ["Contact", "#contact"],
 ];
 
 export default function Navbar() {
-  const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-bg/85 backdrop-blur-[20px]">
-      <div className="container-main flex items-center justify-center gap-12 h-16">
-        <div className="font-mono text-base text-accent2 tracking-[0.1em] font-bold">
-          AW<span className="text-text3">.dev</span>
-        </div>
-        <ul className="hidden md:flex gap-8 list-none">
-          {NAV_LINKS.map((link) => (
-            <li key={link.name}>
-              <a
-                href={link.href}
-                onClick={(e) => scrollTo(e, link.href)}
-                className="font-mono text-[12px] text-text2 no-underline tracking-[0.12em] uppercase relative transition-colors duration-200 hover:text-text after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:right-0 after:h-px after:bg-accent after:scale-x-0 after:transition-transform after:duration-200 after:origin-left hover:after:scale-x-100"
-              >
-                {link.name}
+    <>
+      <span className="scroll-edge" aria-hidden />
+      <nav className="fixed inset-x-0 top-0 z-40 border-b border-hairline bg-abyss/80 backdrop-blur-xl">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-6 px-6 lg:px-10">
+          <a href="#hero" className="label flex items-center gap-2 text-sm text-ink">
+            <span className="size-2 rounded-full bg-linear-to-br from-aurora-from to-aurora-to shadow-[0_0_10px_var(--accent)]" />
+            Abhishek<span className="text-ink-faint">.dev</span>
+          </a>
+          <ul className="hidden gap-0.5 md:flex">
+            {LINKS.map(([name, href]) => (
+              <li key={href}>
+                <a href={href} className="plate label rounded-md px-3 py-1.5 text-xs text-ink-muted transition-colors duration-[var(--dur-fast)] hover:text-ink">
+                  {name}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="flex items-center gap-1">
+            {SOCIAL.map(({ label, href, Icon }) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}
+                className="plate grid size-9 place-items-center rounded-md text-ink-muted transition-colors duration-[var(--dur-fast)] hover:text-ink">
+                <Icon size={16} />
               </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </nav>
+            ))}
+            <Button variant="solid" className="ml-2" href="https://drive.google.com/file/d/1URumGjSMHtwQ91BSZaVt4cy-Kx9uns5K/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+              Resume ↗
+            </Button>
+          </div>
+        </div>
+      </nav>
+    </>
   );
 }

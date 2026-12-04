@@ -1,47 +1,28 @@
-import { FaAward, FaBook, FaCode, FaGlobeAsia, FaLightbulb, FaMedal, FaTrophy } from "react-icons/fa";
-import { useReveal } from "../hooks/useReveal";
+import { Micro, Reveal, Section } from "./ui";
 
 const ACHIEVEMENTS = [
-  { icon: FaTrophy, title: "Infosys Global Makeathon - Top 10 Finalist", desc: "Selected among top 10 finalist teams globally in the Infosys internal innovation hackathon." },
-  { icon: FaMedal, title: "Leetcode Knight - 2031 Rating", desc: "Achieved Knight badge with peak rating of 2031. Global ranks of 427, 753, 763, 983 among 28K+ participants." },
-  { icon: FaAward, title: "Meta Hackercup - Round 2 Qualifier", desc: "Qualified for Meta Hackercup Round 2 in both 2021 and 2023 with ranks 3234 and 3532." },
-  { icon: FaGlobeAsia, title: "Google Kickstart - Global Rank 958", desc: "Secured global ranks of 958 and 1248 in Google Kickstart. Also qualified for Google Hash Code Round 2." },
-  { icon: FaCode, title: "Codechef 4-Star - 1912 Rating", desc: "Peak rating of 1912 on CodeChef. Global ranks 92, 164, and 353 in competitive rounds." },
-  { icon: FaCode, title: "Codeforces - Max Rating 1585 (Specialist)", desc: "Achieved Specialist rank with maximum rating of 1585. Global ranks of 326, 1741, and 1820 in competitive contests." },
-  { icon: FaLightbulb, title: "2500+ Problems Solved", desc: "Solved over 2500 problems across Codeforces, Leetcode, Codechef, HackerEarth, and GFG." },
-  { icon: FaBook, title: "Educator - AI for UI Development", desc: "Part of educator team teaching programmers how to leverage AI and modern tools to build user interfaces fast and efficiently." },
+  ["Infosys Global Makeathon", "Top 10", "Top 10 finalist team globally in the Infosys internal innovation hackathon."],
+  ["LeetCode Knight", "2031", "Peak rating 2031. Global ranks 427, 753, 763 and 983 among 28K+ participants."],
+  ["Meta Hacker Cup", "Round 2", "Qualified for Round 2 in 2021 and 2023, with ranks 3234 and 3532."],
+  ["Google Kickstart", "#958", "Global ranks 958 and 1248. Also qualified for Google Hash Code Round 2."],
+  ["CodeChef 4★", "1912", "Peak rating 1912, with global ranks 92, 164 and 353 in rated rounds."],
+  ["Codeforces Specialist", "1585", "Max rating 1585, with global ranks 326, 1741 and 1820."],
+  ["Problems solved", "2500+", "Across Codeforces, LeetCode, CodeChef, HackerEarth and GFG."],
+  ["Educator · AI for UI", "Mysore", "Taught developers to use AI and modern tooling to build user interfaces fast."],
 ];
-
-function AchievementCard({ achievement }: { achievement: (typeof ACHIEVEMENTS)[number] }) {
-  const ref = useReveal();
-  const Icon = achievement.icon;
-
-  return (
-    <div ref={ref} className="ach-card reveal">
-      <div className="ach-icon">
-        <Icon />
-      </div>
-      <div>
-        <div className="font-display text-[15px] font-bold text-text mb-2">{achievement.title}</div>
-        <div className="text-[13px] text-text2 leading-relaxed">{achievement.desc}</div>
-      </div>
-    </div>
-  );
-}
 
 export default function Achievements() {
   return (
-    <section id="achievements" className="section-wrapper bg-bg2">
-      <div className="container-main">
-        <div className="section-label">05 - Wins</div>
-        <h2 className="section-title">Milestones & Rankings</h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {ACHIEVEMENTS.map((achievement) => (
-            <AchievementCard key={achievement.title} achievement={achievement} />
-          ))}
-        </div>
-      </div>
-    </section>
+    <Section id="achievements" index={5} label="Wins" title="Milestones & rankings">
+      <Reveal className="grid gap-px overflow-hidden rounded-lg border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
+        {ACHIEVEMENTS.map(([title, stat, desc]) => (
+          <div key={title} className="flex flex-col gap-3 bg-slate p-6">
+            <Micro>{title}</Micro>
+            <p className="data text-xl leading-none text-ink">{stat}</p>
+            <p className="copy-sm text-xs text-ink-muted">{desc}</p>
+          </div>
+        ))}
+      </Reveal>
+    </Section>
   );
 }

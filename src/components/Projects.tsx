@@ -1,177 +1,166 @@
-import { useReveal } from "../hooks/useReveal";
+import { Chip, Reveal, Section } from "./ui";
 
-const PROJECTS = [
+type Project = { title: string; desc: string; tech: string[]; image: string; link?: string; featured?: boolean };
+
+const PROJECTS: Project[] = [
   {
-    num: "001",
+    title: "RideSaathi",
+    desc: "A voice-first, multilingual companion for auto and cab rides in India. When passenger and driver don't share a language, the passenger speaks naturally and RideSaathi translates each finished sentence for the other person — by voice or on screen — keeping landmarks and rupee amounts exactly as spoken. It doesn't book rides or show prices; it only helps two people understand each other.",
+    tech: ["Voice-first", "Speech translation", "Multilingual", "Indian languages"],
+    image: "/assets/RideSaathi.png",
+    link: "https://ridesaathi-y082.onrender.com/",
+    featured: true,
+  },
+  {
+    title: "TaskForge AI",
+    desc: "An AI-powered interview preparation workspace for developers. Combines daily practice tracking, resume-aware coaching, progress analytics and personalized goal suggestions, so users prepare for technical interviews with more focus and less guesswork.",
+    tech: ["AI coaching", "Resume-aware", "Progress analytics", "Goal planning"],
+    image: "/assets/taskforge.png",
+    link: "https://github.com/Abhishek001-1/Taskforge",
+    featured: true,
+  },
+  {
     title: "AI Multilingual Voice Assistant",
-    desc: "Full-stack platform processing 50+ documents daily (PDF, DOCX, PNG, JPEG) with OCR achieving 95% text extraction accuracy. Multilingual TTS across 15+ languages for real-time semantic Q&A.",
+    desc: "Full-stack platform processing 50+ documents daily (PDF, DOCX, PNG, JPEG) with OCR at 95% text extraction accuracy. Multilingual TTS across 15+ languages for real-time semantic Q&A.",
     tech: ["React", "FastAPI", "LangChain", "OCR", "TTS", "NLP"],
     image: "/assets/ai-voice-assisstant.png",
   },
   {
-    num: "002",
     title: "Agentic Data Quality Management",
-    desc: "Multi-agent system built on AG2 with DQ Analysis, Triage, and Collaboration Agents. Integrated Databricks and Alation for automated data quality detection and Jira remediation.",
+    desc: "Multi-agent system on AG2 with DQ Analysis, Triage and Collaboration agents. Integrates Databricks and Alation for automated data quality detection and Jira remediation.",
     tech: ["AG2", "Databricks", "Alation", "Python", "Jira API"],
     image: "/assets/agentic-data-quality.png",
   },
   {
-    num: "003",
     title: "Expense Management App",
-    desc: "Secure MERN-based app with JWT authentication for real-time expense tracking. Chart.js dashboards for trends plus an AI chatbot for querying financial data.",
+    desc: "Secure MERN app with JWT auth for real-time expense tracking, Chart.js trend dashboards and an AI chatbot for querying financial data.",
     tech: ["React", "TypeScript", "Node.js", "MongoDB", "Chart.js"],
-    github: "https://github.com/Abhishek001-1/Expense-Manager",
+    link: "https://github.com/Abhishek001-1/Expense-Manager",
     image: "/assets/expense-management.png",
   },
   {
-    num: "004",
     title: "Portfolio Website",
-    desc: "Modern interactive portfolio built with React, TypeScript, Vite, Tailwind CSS, smooth reveal animations, and a polished dark developer-focused interface.",
+    desc: "This site — React, TypeScript, Vite and Tailwind v4 on a token-driven dark design system with motion reveals.",
     tech: ["React", "TypeScript", "Vite", "Tailwind", "Framer Motion"],
-    github: "https://github.com/Abhishek001-1/Portfolio",
+    link: "https://github.com/Abhishek001-1/Portfolio",
     image: "/assets/portfolio.png",
   },
   {
-    num: "005",
     title: "HackerNews Feed",
-    desc: "Simplified HackerNews dashboard showing top articles in reverse chronological order, with authentication, feed crawling, read state, and delete controls.",
-    tech: ["JavaScript", "React", "Node.js", "MongoDB", "API"],
-    github: "https://github.com/Abhishek001-1/HackerNews-feed-deploy",
+    desc: "Simplified HackerNews dashboard with top articles in reverse chronological order, authentication, feed crawling, read state and delete controls.",
+    tech: ["JavaScript", "React", "Node.js", "MongoDB"],
+    link: "https://github.com/Abhishek001-1/HackerNews-feed-deploy",
     image: "/assets/hackernews-feed.png",
   },
   {
-    num: "006",
     title: "CalorieQuest",
-    desc: "Food calorie finder web app that helps users estimate nutrition details for meals through a simple search-driven interface.",
-    tech: ["JavaScript", "Web App", "API", "Nutrition"],
-    github: "https://github.com/Abhishek001-1/CalorieQuest",
+    desc: "Food calorie finder that estimates nutrition details for meals through a simple search-driven interface.",
+    tech: ["JavaScript", "Web App", "API"],
+    link: "https://github.com/Abhishek001-1/CalorieQuest",
     image: "/assets/calorie-quest.png",
   },
   {
-    num: "007",
     title: "Chatopia",
-    desc: "Communication app concept designed as a friendly digital space for conversations, idea sharing, and collaboration.",
-    tech: ["JavaScript", "Node.js", "Chat App", "Frontend"],
-    github: "https://github.com/Abhishek001-1/Chatopia",
+    desc: "Communication app designed as a friendly digital space for conversations, idea sharing and collaboration.",
+    tech: ["JavaScript", "Node.js", "Chat"],
+    link: "https://github.com/Abhishek001-1/Chatopia",
     image: "/assets/chatopia.png",
   },
   {
-    num: "008",
     title: "Dependency Analyzer",
-    desc: "Developer tooling project focused on analyzing dependencies and improving codebase visibility for easier maintenance and debugging.",
-    tech: ["Developer Tools", "Analysis", "Codebase", "Automation"],
-    github: "https://github.com/Abhishek001-1/Dependency_analyzer",
+    desc: "Developer tool that analyzes dependencies and improves codebase visibility for easier maintenance and debugging.",
+    tech: ["Developer Tools", "Analysis", "Automation"],
+    link: "https://github.com/Abhishek001-1/Dependency_analyzer",
     image: "/assets/dependency-analyzer.png",
   },
   {
-    num: "009",
     title: "iNotebook",
-    desc: "React-based note-taking app for creating, organizing, and managing personal notes in a clean web interface.",
-    tech: ["React", "JavaScript", "CRA", "Notes App"],
-    github: "https://github.com/Abhishek001-1/iNotebook",
+    desc: "React note-taking app for creating, organizing and managing personal notes in a clean web interface.",
+    tech: ["React", "JavaScript"],
+    link: "https://github.com/Abhishek001-1/iNotebook",
     image: "/assets/inotebook.png",
   },
   {
-    num: "010",
     title: "Graph Visualizer",
-    desc: "Python project for visualizing graph structures and algorithmic behavior, useful for understanding traversal and graph concepts.",
-    tech: ["Python", "Graphs", "Algorithms", "Visualization"],
-    github: "https://github.com/Abhishek001-1/Graph_Visualizer",
+    desc: "Visualizes graph structures and algorithm behaviour to make traversal and graph concepts intuitive.",
+    tech: ["Python", "Graphs", "Algorithms"],
+    link: "https://github.com/Abhishek001-1/Graph_Visualizer",
     image: "/assets/graph-visualizer.png",
   },
   {
-    num: "011",
     title: "Sudoku Solver",
-    desc: "Python Tkinter GUI that solves 9x9 Sudoku puzzles using backtracking and recursion from user-provided board inputs.",
-    tech: ["Python", "Tkinter", "Backtracking", "Recursion"],
-    github: "https://github.com/Abhishek001-1/Sudoku_Solver",
+    desc: "Tkinter GUI that solves 9×9 Sudoku puzzles with backtracking from user-provided boards.",
+    tech: ["Python", "Tkinter", "Backtracking"],
+    link: "https://github.com/Abhishek001-1/Sudoku_Solver",
     image: "/assets/sudoku-solver.png",
   },
   {
-    num: "012",
     title: "Sorting Algorithm Visualizer",
-    desc: "Interactive visualizer for Bubble Sort, Merge Sort, Insertion Sort, and Selection Sort with adjustable animation speed.",
-    tech: ["Python", "Tkinter", "Sorting", "Visualization"],
-    github: "https://github.com/Abhishek001-1/Sorting-Algorithm-Visualizer",
+    desc: "Interactive visualizer for Bubble, Merge, Insertion and Selection sort with adjustable animation speed.",
+    tech: ["Python", "Tkinter", "Visualization"],
+    link: "https://github.com/Abhishek001-1/Sorting-Algorithm-Visualizer",
     image: "/assets/sorting-visualizer.png",
   },
   {
-    num: "013",
     title: "Stock News Alert",
-    desc: "Automation script that monitors selected company stock movement and sends phone alerts when price changes cross configured thresholds.",
-    tech: ["Python", "Stock API", "News API", "Alerts"],
-    github: "https://github.com/Abhishek001-1/Stock-news-alert",
+    desc: "Monitors selected stocks and sends phone alerts with related news when price moves cross configured thresholds.",
+    tech: ["Python", "Stock API", "News API"],
+    link: "https://github.com/Abhishek001-1/Stock-news-alert",
     image: "/assets/stock-news.png",
   },
   {
-    num: "014",
     title: "Space Invaders",
-    desc: "Classic arcade-style Space Invaders game built in Python with Pygame, focused on gameplay loops, movement, and collision handling.",
-    tech: ["Python", "Pygame", "Game Dev", "2D"],
-    github: "https://github.com/Abhishek001-1/Space-invaders",
+    desc: "Arcade-style shooter in Python with Pygame — game loop, movement and collision handling.",
+    tech: ["Python", "Pygame", "2D"],
+    link: "https://github.com/Abhishek001-1/Space-invaders",
     image: "/assets/space-invaders.png",
   },
 ];
 
-function ProjectCard({ project }: { project: (typeof PROJECTS)[number] }) {
-  const ref = useReveal();
-
-  const content = (
-    <>
-      <div className="project-card-sheen" />
-      <div className="project-orbit">
-        <span />
-        <span />
-      </div>
-      {project.github && (
-        <a
-          href={project.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="project-card-link"
-          aria-label={`Open ${project.title} on GitHub`}
-        />
-      )}
-      {project.image && (
-        <div className="mb-4 rounded-lg overflow-hidden h-40 bg-bg3">
-          <img 
-            src={project.image} 
-            alt={project.title}
-            className="w-full h-full object-cover"
-          />
-        </div>
-      )}
-      <div className="font-mono text-[11px] text-text3 tracking-[0.1em] mb-5">{"// "}{project.num}</div>
-      <div className="font-display text-xl font-bold text-text mb-3 leading-snug">{project.title}</div>
-      <p className="text-sm text-text2 leading-relaxed mb-6">{project.desc}</p>
-      <div className="flex flex-wrap gap-2">
-        {project.tech.map((t) => (
-          <span key={t} className="px-2.5 py-1 bg-accent2/5 border border-accent2/15 rounded font-mono text-[10px] text-accent2 tracking-[0.06em]">{t}</span>
-        ))}
-      </div>
-    </>
-  );
-
+function ProjectCard({ p, n }: { p: Project; n: number }) {
+  const link = p.link ? { href: p.link, target: "_blank", rel: "noopener noreferrer" } : {};
   return (
-    <div ref={ref} className={`proj-card reveal ${project.github ? "proj-card-clickable" : ""}`}>
-      {content}
-    </div>
+    <a {...link} className={`panel sheen group flex h-full flex-col overflow-hidden ${p.link ? "plate interactive" : ""}`}>
+      <div className={`overflow-hidden border-b border-hairline bg-card ${p.featured ? "aspect-[16/9]" : "aspect-[16/10]"}`}>
+        <img
+          src={p.image}
+          alt={`${p.title} screenshot`}
+          loading="lazy"
+          className="size-full object-cover object-top opacity-90 transition duration-[var(--dur-slow)] ease-glide group-hover:scale-[1.03] group-hover:opacity-100"
+        />
+      </div>
+      <div className="flex flex-1 flex-col gap-3 p-6">
+        <div className="flex items-center justify-between">
+          <span className="flex items-center gap-3">
+            <span className="data text-micro text-ink-ghost">{String(n).padStart(3, "0")}</span>
+            {p.featured && <span className="micro accent-text">New</span>}
+          </span>
+          {p.link && (
+            <span className="text-xs text-ink-faint transition-colors group-hover:text-ink">
+              {p.link.includes("github.com") ? "GitHub" : "Live demo"} ↗
+            </span>
+          )}
+        </div>
+        <h3 className={`display-sm text-ink ${p.featured ? "text-lg" : "text-md"}`}>{p.title}</h3>
+        <p className={`copy-sm flex-1 text-sm text-ink-muted ${p.featured ? "max-w-[68ch]" : ""}`}>{p.desc}</p>
+        <div className="flex flex-wrap gap-1.5 pt-2">
+          {p.tech.map((t) => <Chip key={t}>{t}</Chip>)}
+        </div>
+      </div>
+    </a>
   );
 }
 
 export default function Projects() {
   return (
-    <section id="projects" className="section-wrapper bg-bg2">
-      <div className="container-main">
-        <div className="section-label">03 - Projects</div>
-        <h2 className="section-title">Things I've Shipped</h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {PROJECTS.map((project) => (
-            <ProjectCard key={project.num} project={project} />
-          ))}
-        </div>
+    <Section id="projects" index={3} label="Projects" title="Things I've shipped">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+        {PROJECTS.map((p, i) => (
+          <Reveal key={p.title} delay={(i % 3) * 0.06} className={p.featured ? "md:col-span-2 lg:col-span-3" : "lg:col-span-2"}>
+            <ProjectCard p={p} n={i + 1} />
+          </Reveal>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 }

@@ -1,0 +1,91 @@
+/* `static` keeps every token emitted even if no utility references it. */
+@theme static {
+  /* Surfaces */
+  --color-abyss: #000000;
+  --color-basalt: #050506;
+  --color-slate: #0a0a0c;
+  --color-card: #101013;
+  --color-card-hover: #17171b;
+  --color-elevated: #1e1e23;
+
+  /* Borders & washes (white alpha) */
+  --color-hairline: rgb(255 255 255 / 0.075);
+  --color-hairline-strong: rgb(255 255 255 / 0.15);
+  --color-line-active: rgb(255 255 255 / 0.24);
+  --color-glass: rgb(255 255 255 / 0.028);
+  --color-glass-strong: rgb(255 255 255 / 0.058);
+
+  /* Text */
+  --color-ink: #fbfbfc;
+  --color-ink-secondary: #d4d8de;
+  --color-ink-muted: #9fa5ae;
+  --color-ink-faint: #7b818b;
+  --color-ink-ghost: #4d525b;
+
+  /* Accent */
+  --color-aurora-from: #7c6cff;
+  --color-aurora-to: #3fb8f5;
+
+  /* Status ramp */
+  --color-status-success: #1fd186;
+  --color-status-warning: #e8ab00;
+  --color-status-danger: #ff6b2c;
+  --color-status-critical: #e8243c;
+
+  /* Type */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  --text-micro: 0.6875rem;
+  --text-2xs: 0.75rem;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.875rem;
+  --text-2xl: 2.5rem;
+  --text-3xl: 3.25rem;
+  --text-4xl: 4.5rem;
+
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+}
+
+:root {
+  --track-11: 0.005em;
+  --track-12: 0em;
+  --track-13: -0.003em;
+  --track-14: -0.006em;
+  --track-15: -0.009em;
+  --track-17: -0.013em;
+  --track-22: -0.018em;
+  --track-30: -0.021em;
+  --track-40: -0.022em;
+  --track-52: -0.0223em;
+  --track-72: -0.0223em;
+
+  --dur-fast: 150ms;
+  --dur-base: 260ms;
+  --dur-slow: 600ms;
+
+  --accent: #7c6cff;
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 1ms; --dur-base: 120ms; --dur-slow: 120ms; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+    scroll-behavior: auto !important;
+  }
+}
